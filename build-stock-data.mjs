@@ -161,6 +161,10 @@ for (const section of Object.keys(rawRows)) {
   meta_section.totals = { ...(meta_section.totals || {}), rows: got.rows, units: got.units };
 }
 
+/* The build's own clock. The page compares it to decide whether the published
+   data file is newer than what it is showing, so it must change on every build. */
+meta.builtAt = new Date().toISOString();
+
 const data = { products, categories, rawRows, base: meta };
 writeFileSync(outPath, JSON.stringify(data));
 
