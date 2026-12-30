@@ -85,6 +85,19 @@ function readRows(section) {
       process.exit(1);
     }
     const [product, category, size, qtyRaw, priceRaw, stamp = ''] = p;
+    /* Columns 7 to 11 are optional: the SKU code, then the four Logic godown figures
+       for that SKU. Only the online row file carries them; a row without a match
+       leaves the four empty and the page shows its elsewhere count instead. */
+    const sku = (p[6] || '').trim();
+    const figures = [0, 1, 2, 3].map((i) => String(p[7 + i] == null ? '' : p[7 + i]).trim());
+    if (figures.some((v) => v !== '' && !Number.isFinite(Number(v)))) {
+      console.error(`stock-rows-${section}.tsv line ${n + 1}: the godown figures must be numbers or empty, found ${figures.join(',')}`);
+      process.exit(1);
+    }
+    if (figures.some((v) => v !== '') && figures.some((v) => v === '')) {
+      console.error(`stock-rows-${section}.tsv line ${n + 1}: all four godown figures or none, found ${figures.join(',')}`);
+      process.exit(1);
+    }
     const qty = Number(qtyRaw);
     const price = Number(priceRaw);
     if (!product) {
@@ -95,7 +108,7 @@ function readRows(section) {
       console.error(`stock-rows-${section}.tsv line ${n + 1}: qty "${qtyRaw}" and price "${priceRaw}" must be numbers.`);
       process.exit(1);
     }
-    encoded.push([productId(product), categoryId(category), size, qty, price, stamp].join('\t'));
+    encoded.push([productId(product), categoryId(category), size, qty, price, stamp, sku, ...figures].join('\t'));
     stats.rows += 1;
     stats.units += qty;
     stats.sale += qty * price;
