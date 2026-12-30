@@ -2378,6 +2378,17 @@ button.ls-prod:active {
   padding-bottom: env(safe-area-inset-bottom, 0px);
   box-sizing: border-box;
 }
+
+/* Five figures on the split line, one line at 390 wide. The split line is meta text,
+   so the tightening lives here and the row's number keeps its size. */
+.ls-where {
+  font-size: 11px;
+  letter-spacing: -.012em;
+}
+.ls-where-part + .ls-where-part::before {
+  content: "\00b7";
+  margin: 0 4px;
+}
 </style>
 </head>
 <body>
