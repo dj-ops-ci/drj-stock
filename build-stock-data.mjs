@@ -90,6 +90,14 @@ function readRows(section) {
        leaves the four empty and the page shows its elsewhere count instead. */
     const sku = (p[6] || '').trim();
     const figures = [0, 1, 2, 3].map((i) => String(p[7 + i] == null ? '' : p[7 + i]).trim());
+    /* Column 12 is the row's online pieces, for All godowns only: Unicommerce's own
+       count for the listing this product maps to. Empty when the product has no
+       matched listing or the listing does not carry this size. */
+    const online = String(p[11] == null ? '' : p[11]).trim();
+    if (online !== '' && !Number.isFinite(Number(online))) {
+      console.error(`stock-rows-${section}.tsv line ${n + 1}: the online figure must be a number or empty, found ${online}`);
+      process.exit(1);
+    }
     if (figures.some((v) => v !== '' && !Number.isFinite(Number(v)))) {
       console.error(`stock-rows-${section}.tsv line ${n + 1}: the godown figures must be numbers or empty, found ${figures.join(',')}`);
       process.exit(1);
@@ -108,7 +116,7 @@ function readRows(section) {
       console.error(`stock-rows-${section}.tsv line ${n + 1}: qty "${qtyRaw}" and price "${priceRaw}" must be numbers.`);
       process.exit(1);
     }
-    encoded.push([productId(product), categoryId(category), size, qty, price, stamp, sku, ...figures].join('\t'));
+    encoded.push([productId(product), categoryId(category), size, qty, price, stamp, sku, ...figures, online].join('\t'));
     stats.rows += 1;
     stats.units += qty;
     stats.sale += qty * price;
