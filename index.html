@@ -1542,6 +1542,349 @@ body {
 .ls-more-note > .ls-note {
   animation: ls-page-in .24s var(--ls-ease) both;
 }
+.ls-brand {
+  margin: 0 0 16px;
+}
+.ls-brand-mark {
+  height: 20px;
+  opacity: .85;
+}
+.ls-brand-name {
+  font-size: 17px;
+  font-weight: 300;
+  letter-spacing: -.01em;
+  color: #000;
+}
+.file-title {
+  margin: 22px 0 0;
+  font-size: clamp(42px, 10.5vw, 62px);
+  font-weight: 200;
+  letter-spacing: -.045em;
+  line-height: 1.02;
+  color: #000;
+}
+.file-fact {
+  margin: 12px 0 0;
+  font-size: 17px;
+  font-weight: 300;
+  letter-spacing: -.011em;
+  color: rgba(0, 0, 0, .4);
+}
+.file-intro {
+  margin: 16px 0 0;
+  font-size: 17px;
+  font-weight: 300;
+  letter-spacing: -.011em;
+  line-height: 1.4;
+  color: rgba(0, 0, 0, .4);
+  max-width: 30ch;
+}
+.ls-tabbox {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 24px;
+  margin: 32px 0 0;
+  padding: 0;
+  border-radius: 0;
+  background: none;
+}
+.ls-tabbox button,
+.ls-tabbox button.is-on {
+  flex: 0 0 auto;
+  padding: 2px 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+  font-size: 24px;
+  font-weight: 200;
+  letter-spacing: -.03em;
+  color: rgba(0, 0, 0, .3);
+}
+.ls-tabbox button.is-on {
+  color: #000;
+}
+.ls-tabbox .ls-wait {
+  font-size: 10px;
+  letter-spacing: .1em;
+  color: rgba(0, 0, 0, .3);
+}
+.ls-page {
+  margin-top: 36px;
+}
+.ls-band-cap {
+  margin: 0 0 16px;
+  font-size: 11px;
+  font-weight: 400;
+  letter-spacing: .2em;
+  color: rgba(0, 0, 0, .4);
+}
+.ls-bands {
+  gap: 30px;
+}
+.ls-band,
+.ls-band.is-on,
+.ls-band:hover {
+  flex: 0 0 auto;
+  min-width: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
+}
+.ls-band-num {
+  font-size: 40px;
+  font-weight: 200;
+  letter-spacing: -.045em;
+  line-height: 1.05;
+  color: rgba(0, 0, 0, .3);
+}
+.ls-band.is-on .ls-band-num {
+  color: #000;
+}
+.ls-band--out .ls-band-num {
+  color: var(--ls-out);
+}
+.ls-band--critical .ls-band-num {
+  color: rgba(0, 0, 0, .3);
+}
+.ls-band.is-on.ls-band--critical .ls-band-num {
+  color: #000;
+}
+.ls-band--thin .ls-band-num,
+.ls-band--high .ls-band-num {
+  color: rgba(0, 0, 0, .3);
+}
+.ls-band.is-on .ls-band-num {
+  color: #000;
+}
+.ls-band--out.is-on .ls-band-num {
+  color: var(--ls-out);
+}
+.ls-band-label {
+  margin-top: 4px;
+  font-size: 12px;
+  font-weight: 300;
+  letter-spacing: .02em;
+  text-transform: none;
+  color: rgba(0, 0, 0, .4);
+}
+.ls-band.is-on .ls-band-label {
+  color: rgba(0, 0, 0, .6);
+}
+.ls-bar {
+  height: 2px;
+  margin: 18px 0 22px;
+  background: rgba(0, 0, 0, .07);
+}
+.ls-count {
+  font-size: 15px;
+  font-weight: 300;
+  color: rgba(0, 0, 0, .45);
+}
+.ls-count b {
+  font-weight: 300;
+  color: #000;
+}
+.ls-presets {
+  gap: 16px;
+}
+.ls-preset,
+.ls-preset.is-on {
+  padding: 0;
+  border: 0;
+  background: none;
+  border-radius: 0;
+  font-size: 15px;
+  font-weight: 300;
+  color: rgba(0, 0, 0, .3);
+}
+.ls-preset.is-on {
+  color: #000;
+}
+.ls-toggle {
+  gap: 16px;
+}
+.ls-toggle button,
+.ls-toggle button.is-on {
+  padding: 0;
+  background: none;
+  font-size: 15px;
+  font-weight: 300;
+  color: rgba(0, 0, 0, .3);
+}
+.ls-toggle button.is-on {
+  color: #000;
+}
+.ls-search {
+  margin: 4px 0 18px;
+  padding: 14px 18px;
+  border-radius: 14px;
+  background: rgba(0, 0, 0, .04);
+  font-size: 17px;
+  font-weight: 300;
+}
+.ls-list {
+  display: block;
+  margin: 10px 0 0;
+}
+.ls-prod {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 24px 0 22px;
+  border: 0;
+  border-bottom: 1px solid rgba(0, 0, 0, .07);
+  border-radius: 0;
+  background: none;
+}
+.ls-prod:active {
+  background: none;
+  transform: none;
+}
+.ls-prod-head {
+  gap: 18px;
+  align-items: flex-start;
+}
+.ls-row-name {
+  font-size: 25px;
+  font-weight: 200;
+  letter-spacing: -.035em;
+  line-height: 1.14;
+  text-transform: none;
+  color: #000;
+}
+.ls-row-meta {
+  margin-top: 5px;
+  font-size: 13px;
+  font-weight: 300;
+  letter-spacing: 0;
+  color: rgba(0, 0, 0, .38);
+}
+.ls-cat {
+  font-size: 11px;
+  letter-spacing: .14em;
+}
+.ls-where {
+  margin-top: 3px;
+  font-size: 15px;
+  font-weight: 300;
+  color: rgba(0, 0, 0, .45);
+}
+.ls-qty {
+  min-width: 0;
+}
+.ls-qty b {
+  font-size: 34px;
+  font-weight: 200;
+  letter-spacing: -.045em;
+  color: #000;
+}
+.ls-qty span {
+  margin-top: 2px;
+  font-size: 10px;
+  letter-spacing: .14em;
+  color: rgba(0, 0, 0, .35);
+}
+.ls-prod-sizes {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 18px;
+  margin-top: 10px;
+}
+.ls-size-box,
+.ls-size-box:active {
+  display: inline-flex;
+  flex-direction: row;
+  align-items: baseline;
+  gap: 5px;
+  min-width: 0;
+  padding: 0;
+  border-radius: 0;
+  background: none;
+  transform: none;
+}
+.ls-size-box-name {
+  font-size: 14px;
+  font-weight: 300;
+  letter-spacing: .03em;
+  color: rgba(0, 0, 0, .4);
+}
+.ls-size-box-qty {
+  font-size: 19px;
+  font-weight: 300;
+  letter-spacing: -.02em;
+  color: #000;
+}
+.ls-size-box--out .ls-size-box-qty,
+.ls-size-box--critical .ls-size-box-qty {
+  color: var(--ls-out);
+}
+.ls-size-box--thin .ls-size-box-qty {
+  color: rgba(0, 0, 0, .55);
+}
+.ls-group-head {
+  margin: 34px 0 0;
+  padding: 0 0 8px;
+  border-bottom: 1px solid rgba(0, 0, 0, .07);
+  font-size: 11px;
+  font-weight: 400;
+  letter-spacing: .2em;
+  color: rgba(0, 0, 0, .55);
+}
+.ls-group-head b {
+  font-weight: 400;
+  color: #000;
+}
+.ls-note {
+  margin: 18px 0 0;
+  font-size: 15px;
+  font-weight: 300;
+  line-height: 1.45;
+  color: rgba(0, 0, 0, .45);
+}
+.ls-note b {
+  font-weight: 400;
+  color: #000;
+}
+.file-closing {
+  margin: 40px 0 0;
+  font-size: 15px;
+  font-weight: 300;
+  line-height: 1.45;
+  color: rgba(0, 0, 0, .4);
+}
+.ls-more,
+.ls-more:active {
+  margin: 22px 0 0;
+  font-size: 20px;
+  font-weight: 200;
+  letter-spacing: -.02em;
+  color: #000;
+}
+.ls-empty {
+  font-size: 17px;
+  font-weight: 300;
+  color: rgba(0, 0, 0, .45);
+}
+.ls-size-box-qty::before {
+  content: "\b7";
+  margin-right: 5px;
+  color: rgba(0, 0, 0, .22);
+  font-weight: 300;
+}
+.ls-size-box {
+  gap: 0;
+}
+.ls-tabbox {
+  gap: 2px 18px;
+}
+.ls-tabbox button,
+.ls-tabbox button.is-on {
+  font-size: clamp(19px, 5.4vw, 23px);
+}
 
 </style>
 </head>
