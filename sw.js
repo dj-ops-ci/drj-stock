@@ -9,7 +9,7 @@
  * falling back to a cached page.
  */
 
-var SHELL_CACHE = 'drj-stock-shell-v1';
+var SHELL_CACHE = 'drj-stock-shell-v2';
 
 var SHELL_ASSETS = [
   'manifest.webmanifest',

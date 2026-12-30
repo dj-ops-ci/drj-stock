@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light">
 <title>DRJ Stock</title>
 <link rel="manifest" href="manifest.webmanifest">
@@ -2371,6 +2371,13 @@ button.ls-prod:active {
   color: rgba(0, 0, 0, .3);
 }
 
+
+/* Full screen: the clock clears the notch, the last row clears the home bar. */
+#root{
+  padding-top: env(safe-area-inset-top, 0px);
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+  box-sizing: border-box;
+}
 </style>
 </head>
 <body>
@@ -2405,6 +2412,26 @@ window.instinctFile = Object.freeze({
     script.src = url;
     script.onload = function () { URL.revokeObjectURL(url); };
     document.body.appendChild(script);
+})();
+</script>
+<script>
+/* Open full screen on the first tap after load, so the address bar and the status
+   area go away even when the page was opened from a link rather than the home screen.
+   iPhone Safari has no Fullscreen API; there the Add to Home Screen install does it. */
+(function () {
+    var tried = false;
+    function goFull() {
+        if (tried) return;
+        tried = true;
+        var el = document.documentElement;
+        if (!el.requestFullscreen || document.fullscreenElement) return;
+        var p;
+        try { p = el.requestFullscreen({ navigationUI: 'hide' }); } catch (e) { return; }
+        if (p && p.catch) p.catch(function () {});
+    }
+    ['pointerdown', 'touchstart', 'click', 'keydown'].forEach(function (t) {
+        window.addEventListener(t, goFull, { passive: true });
+    });
 })();
 </script>
 </body>
