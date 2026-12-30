@@ -104,10 +104,22 @@ def main():
     if sections_at is None:
         sys.exit('BASE has no sections')
     sections_end = object_span(bundle, sections_at)
-    online_at = find_key(bundle, 'online', sections_at, sections_end)
-    if online_at is not None and data['base'].get('sections', {}).get('online'):
-        online_end = object_span(bundle, online_at)
-        bundle = bundle[:online_at] + encode(data['base']['sections']['online']) + bundle[online_end:]
+    # Every section's own metadata, so a section's clock and totals always match its rows.
+    for section in ('all', 'ptg', 'jaipur', 'online'):
+        value = data['base'].get('sections', {}).get(section)
+        if not value:
+            continue
+        at = find_key(bundle, section, sections_at, sections_end)
+        if at is None:
+            continue
+        end = object_span(bundle, at)
+        bundle = bundle[:at] + encode(value) + bundle[end:]
+
+    # The split is aligned row for row to the All godowns rows, so it moves with them.
+    split_at = find_key(bundle, 'split', base_at, base_end)
+    if split_at is not None and data['base'].get('split'):
+        split_end = object_span(bundle, split_at)
+        bundle = bundle[:split_at] + encode(data['base']['split']) + bundle[split_end:]
 
     # BASE.builtAt: the page's own copy of the build clock, so it can tell newer data apart.
     built = data['base'].get('builtAt', '')
