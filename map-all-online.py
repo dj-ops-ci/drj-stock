@@ -107,8 +107,10 @@ def main():
         while len(row) < 12:
             row.append('')
         product, size = row[0], size_key(row[2])
-        if product in set(listings.values()) and (product, size) in pieces:
-            row[11] = str(pieces[(product, size)])
+        if product in set(listings.values()):
+            # A matched listing is that product's online presence: a size it does not
+            # carry has nothing online, which is a real zero, not an unknown.
+            row[11] = str(pieces.get((product, size), 0))
             written += 1
         else:
             row[11] = ''
