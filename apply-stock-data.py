@@ -35,11 +35,11 @@ def encode(value):
 
 
 def object_span(text, start):
-    """End offset of the object literal that starts at `start` (text[start] must be '{')."""
+    """End offset of the object or array literal that starts at `start`."""
     while text[start] in ' \n\r\t':
         start += 1
-    if text[start] != '{':
-        raise ValueError('not an object at %d' % start)
+    if text[start] not in '{[':
+        raise ValueError('not an object or array at %d' % start)
     depth = 0
     in_string = False
     escaped = False
@@ -55,9 +55,9 @@ def object_span(text, start):
             continue
         if ch == '"':
             in_string = True
-        elif ch == '{':
+        elif ch in '{[':
             depth += 1
-        elif ch == '}':
+        elif ch in '}]':
             depth -= 1
             if depth == 0:
                 return i + 1
@@ -96,6 +96,15 @@ def main():
     raw_at = bundle.index('var RAW_ROWS = ') + len('var RAW_ROWS = ')
     raw_end = object_span(bundle, raw_at)
     bundle = bundle[:raw_at] + encode(data['rawRows']) + bundle[raw_end:]
+
+    # PRODUCTS and CATEGORIES: the rows address a product by its index in this list, so the
+    # names have to move with the rows. Without this a rebuild renumbers the rows under the
+    # old names and every product on the page shows another product's sizes.
+    for var, key in (('PRODUCTS', 'products'), ('CATEGORIES', 'categories')):
+        marker = 'var %s = ' % var
+        at = bundle.index(marker) + len(marker)
+        end = object_span(bundle, at)
+        bundle = bundle[:at] + encode(data[key]) + bundle[end:]
 
     # BASE.sections.online: replace the object, leave the rest of BASE alone.
     base_at = bundle.index('var BASE = ') + len('var BASE = ')
